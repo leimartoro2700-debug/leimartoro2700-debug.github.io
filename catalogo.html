@@ -94,8 +94,8 @@
           <p class="eyebrow">Catálogo</p>
           <h1 class="page-hero__title" id="catalogo-titulo">Catálogo de productos</h1>
           <p class="page-hero__lead">
-            Explora tazas, termos y vasos, llaveros, ropa, gorras, artículos para el hogar, papelería y combos.
-            Filtra por categoría y pide el producto que quieras por WhatsApp.
+            Explora tazas, termos y vasos, llaveros, ropa, gorras, artículos para el hogar y escritorio, combos y empaques.
+            Filtra por categoría y subcategoría, y pide el producto que quieras por WhatsApp.
           </p>
         </div>
       </div>
@@ -104,7 +104,16 @@
     <section class="section catalog" aria-label="Productos del catálogo">
       <div class="container">
         <div class="catalog__toolbar">
-          <div class="catalog__filters" id="catalogo-filtros" role="group" aria-label="Filtrar productos por categoría" hidden></div>
+          <div class="catalog__filters" id="catalogo-filtros" aria-label="Filtros del catálogo" hidden>
+            <div class="filter-level" id="filtro-nivel-categoria">
+              <p class="filter-level__label" id="filtro-categoria-label">Categoría</p>
+              <div class="filter-scroller" id="filtros-categoria" role="group" aria-labelledby="filtro-categoria-label"></div>
+            </div>
+            <div class="filter-level" id="filtro-nivel-subcategoria" hidden>
+              <p class="filter-level__label" id="filtro-subcategoria-label">Subcategoría</p>
+              <div class="filter-scroller" id="filtros-subcategoria" role="group" aria-labelledby="filtro-subcategoria-label"></div>
+            </div>
+          </div>
           <p class="catalog__resultado" id="catalogo-resultado" role="status" aria-live="polite"></p>
         </div>
 

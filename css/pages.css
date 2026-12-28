@@ -619,14 +619,54 @@
 }
 
 .catalog__filters {
+  display: grid;
+  gap: 0.7rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.filter-level {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.filter-level__label {
+  padding-left: 0.2rem;
+  color: var(--color-text-soft);
+  font-size: var(--fs-2xs);
+  font-weight: var(--fw-extrabold);
+  letter-spacing: var(--tracking-wider);
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+/* En móvil cada nivel es una fila deslizable para que nunca desborde la pantalla. */
+.filter-scroller {
   display: flex;
-  flex-wrap: wrap;
   gap: 0.5rem;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 0.15rem 0.15rem 0.45rem;
+  margin: -0.15rem -0.15rem -0.15rem;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+.filter-level--subcategory .filter-chip {
+  border-color: var(--color-line);
+  background: rgba(14, 20, 27, 0.55);
+  font-size: 0.8125rem;
 }
 
 .filter-chip {
   display: inline-flex;
   align-items: center;
+  flex: 0 0 auto;
   gap: 0.5rem;
   min-height: 44px;
   padding: 0.5rem 0.85rem;
@@ -639,6 +679,7 @@
   font-weight: var(--fw-bold);
   line-height: 1.2;
   white-space: nowrap;
+  scroll-snap-align: start;
   cursor: pointer;
   transition:
     background-color var(--dur-fast) ease,
@@ -722,6 +763,38 @@
   white-space: nowrap;
 }
 
+.catalog-subgroup + .catalog-subgroup {
+  margin-top: clamp(1.65rem, 3.5vw, 2.4rem);
+}
+
+.catalog-subgroup__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.3rem 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.catalog-subgroup__title {
+  color: var(--color-primary);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: var(--fw-extrabold);
+  letter-spacing: 0.13em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.catalog-subgroup__count {
+  color: var(--color-text-soft);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
 .catalog__nota {
   margin-top: 1.75rem;
   padding: 0.85rem 1rem;
@@ -740,6 +813,14 @@
 @media (min-width: 900px) {
   .catalog__toolbar {
     margin-bottom: 1.75rem;
+  }
+
+  .filter-scroller {
+    flex-wrap: wrap;
+    overflow: visible;
+    padding-bottom: 0;
+    margin-bottom: 0;
+    scroll-snap-type: none;
   }
 }
 

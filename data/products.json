@@ -3,6 +3,7 @@
     "id": 1,
     "nombre": "Taza 11 oz",
     "categoria": "Tazas",
+    "subcategoria": "Tazas blancas",
     "precio_usd": 6,
     "agotado": false
   },
@@ -10,6 +11,7 @@
     "id": 7,
     "nombre": "Taza 9 oz",
     "categoria": "Tazas",
+    "subcategoria": "Tazas blancas",
     "precio_usd": 4,
     "agotado": false
   },
@@ -17,6 +19,7 @@
     "id": 6,
     "nombre": "Taza mágica",
     "categoria": "Tazas",
+    "subcategoria": "Tazas mágicas",
     "precio_usd": 10,
     "agotado": false
   },
@@ -24,6 +27,7 @@
     "id": 12,
     "nombre": "Taza glaseada rosada",
     "categoria": "Tazas",
+    "subcategoria": "Tazas especiales",
     "precio_usd": 8,
     "agotado": false
   },
@@ -31,6 +35,7 @@
     "id": 16,
     "nombre": "Taza blanca con tapa y base de silicón rosada",
     "categoria": "Tazas",
+    "subcategoria": "Tazas especiales",
     "precio_usd": 8,
     "agotado": false
   },
@@ -38,6 +43,7 @@
     "id": 27,
     "nombre": "Taza negra con parche blanco",
     "categoria": "Tazas",
+    "subcategoria": "Tazas especiales",
     "precio_usd": 8,
     "agotado": false
   },
@@ -45,6 +51,7 @@
     "id": 4,
     "nombre": "Termo doble tapa",
     "categoria": "Termos y vasos",
+    "subcategoria": "Termos",
     "precio_usd": 12,
     "agotado": false
   },
@@ -52,6 +59,7 @@
     "id": 14,
     "nombre": "Termo de acero tapa rosada 600 ml",
     "categoria": "Termos y vasos",
+    "subcategoria": "Termos",
     "precio_usd": 15,
     "agotado": false
   },
@@ -59,6 +67,7 @@
     "id": 15,
     "nombre": "Termo de rosca 750 ml",
     "categoria": "Termos y vasos",
+    "subcategoria": "Termos",
     "precio_usd": 15,
     "agotado": false
   },
@@ -66,6 +75,7 @@
     "id": 38,
     "nombre": "Termo skinny",
     "categoria": "Termos y vasos",
+    "subcategoria": "Termos",
     "precio_usd": 15,
     "agotado": false
   },
@@ -73,6 +83,7 @@
     "id": 24,
     "nombre": "Vaso vinero",
     "categoria": "Termos y vasos",
+    "subcategoria": "Vasos",
     "precio_usd": 12,
     "agotado": false
   },
@@ -80,6 +91,7 @@
     "id": 13,
     "nombre": "Llavero redondo de acero",
     "categoria": "Llaveros",
+    "subcategoria": "Llaveros de metal",
     "precio_usd": 3,
     "agotado": false
   },
@@ -87,6 +99,7 @@
     "id": 22,
     "nombre": "Llavero rectangular de acero",
     "categoria": "Llaveros",
+    "subcategoria": "Llaveros de metal",
     "precio_usd": 3,
     "agotado": false
   },
@@ -94,13 +107,23 @@
     "id": 23,
     "nombre": "Llavero redondo de aluminio",
     "categoria": "Llaveros",
+    "subcategoria": "Llaveros de metal",
     "precio_usd": 2,
+    "agotado": false
+  },
+  {
+    "id": 34,
+    "nombre": "Llavero de metal",
+    "categoria": "Llaveros",
+    "subcategoria": "Llaveros de metal",
+    "precio_usd": 3,
     "agotado": false
   },
   {
     "id": 29,
     "nombre": "Llavero MDF",
     "categoria": "Llaveros",
+    "subcategoria": "Llaveros de MDF",
     "precio_usd": 3,
     "agotado": false
   },
@@ -108,132 +131,135 @@
     "id": 31,
     "nombre": "Llavero destapador",
     "categoria": "Llaveros",
+    "subcategoria": "Llaveros destapadores",
     "precio_usd": 2.5,
-    "agotado": false
-  },
-  {
-    "id": 34,
-    "nombre": "Llavero de metal",
-    "categoria": "Llaveros",
-    "precio_usd": 3,
     "agotado": false
   },
   {
     "id": 19,
     "nombre": "Franela blanca (tallas S, M, L)",
-    "categoria": "Ropa y gorras",
+    "categoria": "Ropa",
+    "subcategoria": "Franelas",
     "precio_usd": 12,
     "agotado": false
   },
   {
     "id": 21,
     "nombre": "Franela negra (tallas S, M, L)",
-    "categoria": "Ropa y gorras",
+    "categoria": "Ropa",
+    "subcategoria": "Franelas",
     "precio_usd": 12,
     "agotado": false
   },
   {
     "id": 20,
     "nombre": "Franela oversize (tallas S, M, L)",
-    "categoria": "Ropa y gorras",
+    "categoria": "Ropa",
+    "subcategoria": "Oversize",
     "precio_usd": 15,
     "agotado": false
   },
   {
     "id": 32,
     "nombre": "Suéter sublimado",
-    "categoria": "Ropa y gorras",
+    "categoria": "Ropa",
+    "subcategoria": "Suéteres",
     "precio_usd": 20,
     "agotado": false
   },
   {
     "id": 37,
     "nombre": "Boxer",
-    "categoria": "Ropa y gorras",
+    "categoria": "Ropa",
+    "subcategoria": "Boxers",
     "precio_usd": 10,
     "agotado": false
   },
   {
     "id": 3,
     "nombre": "Gorra azul",
-    "categoria": "Ropa y gorras",
+    "categoria": "Gorras",
+    "subcategoria": "Gorras",
     "precio_usd": 6,
     "agotado": false
   },
   {
     "id": 17,
     "nombre": "Gorra negra",
-    "categoria": "Ropa y gorras",
+    "categoria": "Gorras",
+    "subcategoria": "Gorras",
     "precio_usd": 6,
     "agotado": false
   },
   {
     "id": 18,
     "nombre": "Gorra blanca",
-    "categoria": "Ropa y gorras",
+    "categoria": "Gorras",
+    "subcategoria": "Gorras",
     "precio_usd": 6,
     "agotado": false
   },
   {
     "id": 26,
     "nombre": "Gorra rosada",
-    "categoria": "Ropa y gorras",
+    "categoria": "Gorras",
+    "subcategoria": "Gorras",
     "precio_usd": 6,
-    "agotado": false
-  },
-  {
-    "id": 2,
-    "nombre": "Lámpara",
-    "categoria": "Hogar y papelería",
-    "precio_usd": 20,
-    "agotado": true
-  },
-  {
-    "id": 8,
-    "nombre": "Rompecabezas 19x24 (12 piezas)",
-    "categoria": "Hogar y papelería",
-    "precio_usd": 5,
     "agotado": false
   },
   {
     "id": 9,
     "nombre": "Mouse pad redondo",
-    "categoria": "Hogar y papelería",
+    "categoria": "Hogar y escritorio",
+    "subcategoria": "Mouse pads",
+    "precio_usd": 5,
+    "agotado": false
+  },
+  {
+    "id": 8,
+    "nombre": "Rompecabezas 19x24 (12 piezas)",
+    "categoria": "Hogar y escritorio",
+    "subcategoria": "Rompecabezas",
     "precio_usd": 5,
     "agotado": false
   },
   {
     "id": 36,
     "nombre": "Libreta",
-    "categoria": "Hogar y papelería",
+    "categoria": "Hogar y escritorio",
+    "subcategoria": "Libretas",
     "precio_usd": 10,
-    "agotado": false
-  },
-  {
-    "id": 5,
-    "nombre": "Caja para tazas",
-    "categoria": "Hogar y papelería",
-    "precio_usd": 2,
     "agotado": false
   },
   {
     "id": 10,
     "nombre": "Plato de cerámica grande",
-    "categoria": "Hogar y papelería",
+    "categoria": "Hogar y escritorio",
+    "subcategoria": "Platos de cerámica",
     "precio_usd": 0,
     "agotado": false
   },
   {
     "id": 11,
     "nombre": "Plato de cerámica pequeño",
-    "categoria": "Hogar y papelería",
+    "categoria": "Hogar y escritorio",
+    "subcategoria": "Platos de cerámica",
     "precio_usd": 0,
     "agotado": false
+  },
+  {
+    "id": 2,
+    "nombre": "Lámpara",
+    "categoria": "Hogar y escritorio",
+    "subcategoria": "Lámparas",
+    "precio_usd": 20,
+    "agotado": true
   },
   {
     "id": 28,
     "nombre": "Combo taza + termo doble tapa",
     "categoria": "Combos",
+    "subcategoria": "Combos",
     "precio_usd": 15,
     "agotado": false
   },
@@ -241,6 +267,7 @@
     "id": 30,
     "nombre": "Combo termo de rosca + vaso térmico",
     "categoria": "Combos",
+    "subcategoria": "Combos",
     "precio_usd": 25,
     "agotado": false
   },
@@ -248,7 +275,16 @@
     "id": 33,
     "nombre": "Combo rompecabezas + taza",
     "categoria": "Combos",
+    "subcategoria": "Combos",
     "precio_usd": 12,
+    "agotado": false
+  },
+  {
+    "id": 5,
+    "nombre": "Caja para tazas",
+    "categoria": "Empaque",
+    "subcategoria": "Cajas para tazas",
+    "precio_usd": 2,
     "agotado": false
   }
 ]

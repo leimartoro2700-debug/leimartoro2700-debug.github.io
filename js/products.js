@@ -57,16 +57,50 @@
     return "USD " + formatted;
   }
 
-  function groupByCategory(products) {
-    var map = new Map();
+  function groupProducts(products) {
+    var categories = new Map();
+
     products.forEach(function (product) {
-      var category = product.categoria || "Otros";
-      if (!map.has(category)) {
-        map.set(category, { name: category, slug: slugify(category), items: [] });
+      var categoryName = product.categoria || "Otros";
+      var subcategoryName = product.subcategoria || "Otros";
+
+      if (!categories.has(categoryName)) {
+        categories.set(categoryName, {
+          name: categoryName,
+          slug: slugify(categoryName),
+          count: 0,
+          items: [],
+          subcategories: new Map()
+        });
       }
-      map.get(category).items.push(product);
+
+      var category = categories.get(categoryName);
+      category.items.push(product);
+      category.count += 1;
+
+      if (!category.subcategories.has(subcategoryName)) {
+        category.subcategories.set(subcategoryName, {
+          name: subcategoryName,
+          slug: slugify(subcategoryName),
+          count: 0,
+          items: []
+        });
+      }
+
+      var subcategory = category.subcategories.get(subcategoryName);
+      subcategory.items.push(product);
+      subcategory.count += 1;
     });
-    return Array.from(map.values());
+
+    return Array.from(categories.values()).map(function (category) {
+      return {
+        name: category.name,
+        slug: category.slug,
+        count: category.count,
+        items: category.items,
+        subcategories: Array.from(category.subcategories.values())
+      };
+    });
   }
 
   function createProductImage(product, options) {
@@ -183,7 +217,7 @@
   window.ALCapitalProducts = {
     fetchProducts: fetchProducts,
     formatPrice: formatPrice,
-    groupByCategory: groupByCategory,
+    groupProducts: groupProducts,
     createProductCard: createProductCard,
     slugify: slugify,
     PLACEHOLDER_IMG: PLACEHOLDER_IMG,
