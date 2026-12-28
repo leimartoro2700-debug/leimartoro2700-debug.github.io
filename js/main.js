@@ -2,7 +2,8 @@
    A.L Capital Sublimación — comportamiento común
    - Menú responsive accesible
    - Año automático del pie de página
-   - Enlaces de WhatsApp e Instagram a partir de js/config.js
+   - Enlaces y número visible de WhatsApp/teléfono a partir de js/config.js
+   - Enlaces de Instagram a partir de js/config.js
    - Animaciones de aparición suaves (respetan prefers-reduced-motion)
    ========================================================================== */
 
@@ -16,13 +17,21 @@
      Utilidades de configuración
      ------------------------------------------------------------------------ */
   function getWhatsAppNumber() {
-    var raw = typeof WHATSAPP === "string" ? WHATSAPP.trim() : "";
-    return raw || "58XXXXXXXXXX";
+    return typeof WHATSAPP === "string" ? WHATSAPP.trim() : "";
+  }
+
+  function getWhatsAppDisplay() {
+    var display = typeof WHATSAPP_DISPLAY === "string" ? WHATSAPP_DISPLAY.trim() : "";
+    return display || getWhatsAppNumber();
   }
 
   function buildWhatsAppUrl(message) {
     var text = typeof message === "string" && message.trim() ? message.trim() : DEFAULT_WA_MESSAGE;
     return "https://wa.me/" + getWhatsAppNumber() + "?text=" + encodeURIComponent(text);
+  }
+
+  function buildTelUrl() {
+    return "tel:+" + getWhatsAppNumber().replace(/\D/g, "");
   }
 
   function getInstagramUrl() {
@@ -54,7 +63,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Enlaces de WhatsApp
+     Enlaces de WhatsApp, número visible y enlaces telefónicos
      ------------------------------------------------------------------------ */
   function initWhatsAppLinks() {
     var links = document.querySelectorAll("[data-wa]");
@@ -63,6 +72,16 @@
       link.setAttribute("href", buildWhatsAppUrl(message));
       link.setAttribute("target", "_blank");
       link.setAttribute("rel", "noopener noreferrer");
+    });
+
+    var displays = document.querySelectorAll("[data-whatsapp-display]");
+    Array.prototype.forEach.call(displays, function (el) {
+      el.textContent = getWhatsAppDisplay();
+    });
+
+    var telLinks = document.querySelectorAll("[data-tel]");
+    Array.prototype.forEach.call(telLinks, function (link) {
+      link.setAttribute("href", buildTelUrl());
     });
   }
 
@@ -245,7 +264,9 @@
      ------------------------------------------------------------------------ */
   window.ALCapital = {
     buildWhatsAppUrl: buildWhatsAppUrl,
+    buildTelUrl: buildTelUrl,
     getWhatsAppNumber: getWhatsAppNumber,
+    getWhatsAppDisplay: getWhatsAppDisplay,
     getInstagramUrl: getInstagramUrl,
     getInstagramHandle: getInstagramHandle
   };
