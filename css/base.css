@@ -325,3 +325,68 @@ button {
     transform: none;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Impresión / exportación a PDF
+   -------------------------------------------------------------------------- */
+@page {
+  margin: 0;
+}
+
+@media print {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .skip-link,
+  .wa-float,
+  .ticker,
+  .nav-toggle,
+  .catalog__toolbar {
+    display: none !important;
+  }
+
+  .site-header {
+    position: static !important;
+    background: var(--color-bg) !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+
+  .js [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .section {
+    padding-block: 2.75rem;
+  }
+
+  .site-footer {
+    padding-bottom: 0 !important;
+  }
+
+  .product-card,
+  .feature-card,
+  .step,
+  .contact-card,
+  .form-card,
+  .info-panel,
+  .cta-band,
+  .about-photo,
+  .highlight-card {
+    break-inside: avoid;
+  }
+
+  .catalog-group__head,
+  .catalog-subgroup__head,
+  .section-head {
+    break-after: avoid;
+  }
+}
