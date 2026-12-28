@@ -7,3 +7,6 @@ desktop.ini
 # Configuración local de editores
 .vscode/
 .idea/
+
+# Fotos originales sin procesar (no se versionan; solo se copian a img/productos/)
+/producto 1*.jpg

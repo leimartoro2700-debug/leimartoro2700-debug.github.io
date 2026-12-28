@@ -103,23 +103,47 @@
     });
   }
 
+  function buildProductAlt(product) {
+    var name = product.nombre || "Producto personalizado";
+    var feminine = /^(Taza|Franela|Gorra|Lámpara|Libreta|Caja)\b/.test(name);
+    return name + (feminine ? " personalizada en Caracas" : " personalizado en Caracas");
+  }
+
   function createProductImage(product, options) {
     var lazy = !options || options.lazy !== false;
+    var basePath = "img/productos/" + encodeURIComponent(String(product.id));
+
+    var picture = document.createElement("picture");
+
+    var source = document.createElement("source");
+    source.type = "image/webp";
+    source.srcset = basePath + ".webp";
+
     var img = document.createElement("img");
-    img.src = "img/productos/" + encodeURIComponent(String(product.id)) + ".jpg";
-    img.alt = product.nombre;
+    img.src = basePath + ".jpg";
+    img.alt = buildProductAlt(product);
     img.width = 640;
     img.height = 480;
     img.loading = lazy ? "lazy" : "eager";
     img.decoding = "async";
 
+    /* Si el JPG y el WebP no existen o fallan, se retira <source> y se muestra el SVG de respaldo. */
     img.addEventListener("error", function handleError() {
       img.removeEventListener("error", handleError);
+      var parent = img.parentNode;
+      if (parent && parent.tagName === "PICTURE") {
+        var sources = parent.querySelectorAll("source");
+        Array.prototype.forEach.call(sources, function (item) {
+          item.remove();
+        });
+      }
       img.src = PLACEHOLDER_IMG;
       img.classList.add("is-placeholder");
     });
 
-    return img;
+    picture.appendChild(source);
+    picture.appendChild(img);
+    return picture;
   }
 
   function createProductCard(product, options) {
@@ -220,6 +244,7 @@
     groupProducts: groupProducts,
     createProductCard: createProductCard,
     slugify: slugify,
+    buildProductAlt: buildProductAlt,
     PLACEHOLDER_IMG: PLACEHOLDER_IMG,
     iconWhatsApp: ICON_WHATSAPP
   };
