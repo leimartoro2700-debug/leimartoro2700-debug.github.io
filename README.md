@@ -2,7 +2,12 @@
 
 Sitio web de **A.L Capital Sublimación**, taller de sublimación y DTF en Caracas, Venezuela.
 
-Está hecho con **HTML, CSS y JavaScript vanilla**, sin frameworks, sin dependencias externas y sin paso de compilación. Se puede publicar gratis en **GitHub Pages** o **Netlify**.
+Hecho con **HTML, CSS y JavaScript vanilla**, sin frameworks, sin dependencias externas y sin paso de compilación. Se puede publicar gratis en **GitHub Pages** o **Netlify**.
+
+- **WhatsApp / teléfono:** 0426-815 9233 (`https://wa.me/584268159233`)
+- **Ubicación general:** Caracas, Venezuela
+- **Instagram:** pendiente (`[COMPLETAR]` en `js/config.js`)
+- **PDF del sitio:** [`docs/pdf/al-capital-sublimacion-web.pdf`](docs/pdf/al-capital-sublimacion-web.pdf)
 
 ---
 
@@ -10,209 +15,277 @@ Está hecho con **HTML, CSS y JavaScript vanilla**, sin frameworks, sin dependen
 
 ```text
 al-capital-web/
-├── index.html              Inicio: hero, 3 productos destacados, cómo pedir y CTA
-├── catalogo.html           Catálogo con filtros por categoría (carga data/products.json)
-├── nosotros.html           Historia de la pareja fundadora y espacio para su foto
-├── contacto.html           WhatsApp, Instagram, ubicación general y horario
-├── personaliza.html        Página provisional "Próximamente" + formulario de WhatsApp
-├── 404.html                Página de error (la usan GitHub Pages y Netlify automáticamente)
-├── README.md               Este archivo
+├── index.html                  Inicio: hero, 3 destacados, cómo pedir y CTA
+├── catalogo.html               Catálogo con filtros de categoría y subcategoría
+├── nosotros.html               Historia de la pareja fundadora y espacio para su foto
+├── contacto.html               WhatsApp, teléfono, Instagram, ubicación y horario
+├── personaliza.html            Página provisional "Próximamente" + formulario de WhatsApp
+├── 404.html                    Página de error (GitHub Pages y Netlify la usan automáticamente)
+├── favicon.ico                 Favicon multi-tamaño (16, 32 y 48 px)
+├── favicon-32x32.png           Favicon 32 px
+├── favicon-48x48.png           Favicon 48 px
+├── favicon-192x192.png         Icono 192 px para el manifest
+├── favicon-512x512.png         Icono 512 px para el manifest
+├── apple-touch-icon.png        Icono iOS 180 px
+├── site.webmanifest            Manifest de la PWA (nombre y theme_color de la marca)
+├── robots.txt                  Rastreo permitido + Sitemap con dominio [COMPLETAR]
+├── sitemap.xml                 URLs del sitio con dominio https://[COMPLETAR]
+├── README.md                   Este archivo
 ├── .gitignore
 ├── css/
-│   ├── variables.css       Colores, tipografía y tokens provisionales derivados del logo
-│   ├── base.css            Reset, utilidades, accesibilidad y animaciones de aparición
-│   ├── components.css      Cabecera, navegación, pie, botones, tarjetas y estados
-│   └── pages.css           Estilos específicos de cada página
+│   ├── variables.css           Colores, tipografía y tokens derivados del logo
+│   ├── base.css                Reset, utilidades, accesibilidad y estilos de impresión/PDF
+│   ├── components.css          Cabecera, navegación, pie, botones, tarjetas y botón flotante
+│   └── pages.css               Estilos específicos de cada página
 ├── js/
-│   ├── config.js           WHATSAPP e INSTAGRAM (lo único que debes editar para los enlaces)
-│   ├── main.js             Menú responsive, año automático, WhatsApp/Instagram, animaciones
-│   ├── products.js         Carga de productos y tarjetas reutilizables
-│   ├── home.js             Selección de los 3 productos destacados de Inicio
-│   ├── catalogo.js         Filtros por categoría, URL compartible y estados de carga/error
-│   └── personaliza.js      Construcción del mensaje de WhatsApp del formulario
+│   ├── config.js               WHATSAPP, WHATSAPP_DISPLAY e INSTAGRAM (fuente de verdad)
+│   ├── main.js                 Menú, año automático, WhatsApp/teléfono/Instagram, animaciones
+│   ├── products.js             Carga de productos, agrupación y tarjetas con <picture>
+│   ├── home.js                 Selección de los 3 productos destacados de Inicio
+│   ├── catalogo.js             Filtros de dos niveles, URL compartible y estados de carga/error
+│   └── personaliza.js          Construcción del mensaje de WhatsApp del formulario
 ├── data/
-│   └── products.json       36 productos: id, nombre, categoria, precio_usd, agotado
+│   └── products.json           36 productos con categoria, subcategoria, precio_usd y agotado
 ├── fonts/
 │   ├── anton-latin-400.woff2      Anton (titulares)
 │   └── manrope-latin-var.woff2    Manrope variable 400–800 (texto e interfaz)
-└── img/
-    ├── logo.png                    Logo optimizado (640 × 511 px, fondo transparente)
-    ├── favicon.svg                 Favicon provisional
-    ├── favicon-32.png              Favicon PNG de respaldo
-    ├── apple-touch-icon.png        Icono para iOS (180 × 180 px)
-    ├── og-image.jpg                Imagen para Open Graph (1200 × 630 px)
-    ├── placeholder-producto.svg    Respaldo SVG si una foto de producto falta o falla
-    ├── placeholder-nosotros.svg    Espacio reservado para la foto de la pareja
-    └── productos/
-        ├── 1.jpg … 38.jpg          Un JPG por producto (36 en total)
+├── img/
+│   ├── logo.png                Logo optimizado (640 × 511 px, fondo transparente)
+│   ├── og-image.jpg            Imagen Open Graph (1200 × 630 px)
+│   ├── placeholder-producto.svg Respaldo SVG si una foto de producto falta o falla
+│   ├── placeholder-nosotros.svg Espacio reservado para la foto de la pareja
+│   └── productos/
+│       ├── <id>.jpg            Foto optimizada (JPG de respaldo) o placeholder
+│       └── <id>.webp           Foto optimizada en WebP (se usa primero) o placeholder
+└── docs/
+    ├── pendientes.md           Decisiones abiertas, fotos no usadas y productos duplicados
+    ├── fotos-faltantes.md      Productos que aún no tienen foto real
+    └── pdf/
+        └── al-capital-sublimacion-web.pdf   PDF completo del sitio (16 páginas)
 ```
-
-> **Sobre `img/productos/`:** los 36 archivos `.jpg` que vienen incluidos son **placeholders temporales** con el texto "Foto próximamente". Se incluyeron para que el catálogo no genere errores 404 ni errores en consola mientras no existen las fotos reales. Debes reemplazarlos por tus fotos definitivas manteniendo el mismo nombre.
 
 ---
 
 ## 2. Cómo ver el sitio en local
 
-El catálogo y los productos destacados se cargan con `fetch()` desde `data/products.json`. Por eso **no abras los HTML con doble clic** (`file://`): el navegador bloqueará la lectura del JSON. Usa un servidor local sencillo.
-
-### Opción A: Python (recomendada)
-
-Desde la carpeta `al-capital-web`:
+El catálogo y los productos destacados se cargan con `fetch()` desde `data/products.json`. Por eso **no abras los HTML con doble clic** (`file://`): el navegador bloqueará la lectura del JSON. Usa un servidor local:
 
 ```bash
+cd al-capital-web
 python -m http.server 8000
 ```
 
-Luego abre en el navegador:
+Abre `http://localhost:8000`. Para detenerlo, pulsa `Ctrl + C`.
 
-```text
-http://localhost:8000
-```
-
-- En Windows, si `python` no funciona, prueba `py -m http.server 8000`.
-- Para detener el servidor, pulsa `Ctrl + C` en la terminal.
-- En macOS o Linux puede usarse `python3 -m http.server 8000`.
-
-### Opción B: extensión Live Server de VS Code
-
-Abre la carpeta `al-capital-web` en VS Code, instala la extensión **Live Server** y pulsa **Go Live**. Se abrirá una URL local similar a `http://127.0.0.1:5500`.
-
-### Opción C: cualquier servidor estático
-
-Sirven `npx serve`, `php -S localhost:8000`, Laragon, XAMPP, etc. Lo importante es que la raíz del servidor sea la carpeta `al-capital-web` y que se sirva por HTTP.
+- En Windows, si `python` no funciona, usa `py -m http.server 8000`.
+- Alternativa: extensión **Live Server** de VS Code.
+- El servidor debe iniciarse desde la raíz `al-capital-web` para que funcionen las rutas absolutas del favicon (`/favicon.ico?v=2`, `/favicon-32x32.png?v=2`, etc.).
 
 ---
 
-## 3. Configuración: WhatsApp e Instagram
+## 3. Configuración: WhatsApp, teléfono e Instagram
 
 Toda la configuración de contacto está en **`js/config.js`**:
 
 ```js
-const WHATSAPP = "58XXXXXXXXXX";
+const WHATSAPP = "584268159233";
+const WHATSAPP_DISPLAY = "0426-815 9233";
 const INSTAGRAM = "[COMPLETAR]";
 ```
 
-| Variable | Qué escribir | Comportamiento actual |
-| --- | --- | --- |
-| `WHATSAPP` | Número completo con código de país, **sin** `+`, espacios, guiones ni paréntesis. Ejemplo (Venezuela): `"584121234567"`. | Todos los botones de WhatsApp del sitio generan `https://wa.me/58XXXXXXXXXX?text=...`. Mientras no lo cambies, el número no es real. |
-| `INSTAGRAM` | URL completa del perfil, por ejemplo `"https://www.instagram.com/tu_usuario/"`. También acepta `"@tu_usuario"`. | Mientras sea `"[COMPLETAR]"`, los enlaces de Instagram se ocultan y se muestra un texto neutral ("próximamente" / "Cuenta por confirmar") en el pie y en Contacto. |
+| Variable | Uso |
+| --- | --- |
+| `WHATSAPP` | Número internacional sin `+`, espacios ni guiones. Se usa para todos los enlaces `https://wa.me/584268159233?text=...` y para construir los enlaces telefónicos `tel:+584268159233`. |
+| `WHATSAPP_DISPLAY` | Número escrito que se muestra en el sitio: `0426-815 9233`. |
+| `INSTAGRAM` | URL completa del perfil (o `@usuario`). Mientras sea `"[COMPLETAR]"`, los enlaces de Instagram se ocultan y se muestra un texto neutral. |
 
-No hace falta tocar el HTML para cambiar estos datos: los enlaces se generan al cargar la página. Después de editar `js/config.js`, recarga el navegador.
+**Una sola fuente de verdad:** los botones y enlaces del sitio usan atributos `data-wa` (se convierten en `wa.me`), `data-whatsapp-display` (muestran `WHATSAPP_DISPLAY`) y `data-tel` (se convierten en `tel:+...`). No hay números escritos a mano en los enlaces del HTML.
+
+**Dónde se muestra el número:**
+
+1. Cabecera de escritorio (desde 1024 px): enlace a WhatsApp + botón de llamada.
+2. Pie de página: enlaces «WhatsApp: 0426-815 9233» y «Llamar: 0426-815 9233».
+3. Hero de Inicio: línea «WhatsApp 0426-815 9233 · Llamar».
+4. Página de Contacto: tarjeta de WhatsApp con número, botón de WhatsApp y botón de llamada.
+5. Botón flotante de WhatsApp en móvil (hasta 959 px), visible en todas las páginas.
+
+**JSON-LD:** `index.html` y `contacto.html` incluyen datos estructurados `LocalBusiness` con `name`, `telephone` (`+584268159233`), `addressLocality` (`Caracas`) y `addressCountry` (`VE`). Si cambia el número en `js/config.js`, actualiza también el `telephone` del JSON-LD.
 
 ---
 
-## 4. Catálogo y productos
+## 4. Fotos de productos
 
-### 4.1 `data/products.json`
+### 4.1 Estado actual
 
-Es una lista de objetos. Cada producto tiene exactamente estos cinco campos:
+- **36 productos** en total; **8 con foto real** y **28 con placeholder** «Foto próximamente».
+- Cada producto tiene dos archivos: `img/productos/<id>.jpg` (respaldo) y `img/productos/<id>.webp` (se sirve primero mediante `<picture>`).
+- Las fotos reales se tomaron de `RUTA_FOTOS = C:\Users\usuario\al-capital-web` (raíz donde estaban los originales `producto 1 (1).jpg` … `producto 1 (19).jpg`).
+- Los originales **no se modificaron, movieron ni borraron**; solo se copiaron y optimizaron. Están ignorados por Git mediante `.gitignore`.
+- La lista de productos sin foto real está en [`docs/fotos-faltantes.md`](docs/fotos-faltantes.md).
+- Las fotos que no se pudieron emparejar con certeza están en [`docs/pendientes.md`](docs/pendientes.md).
+
+| ID | Producto | Foto original usada |
+| --- | --- | --- |
+| 1 | Taza 11 oz | `producto 1 (1).jpg` |
+| 4 | Termo doble tapa | `producto 1 (11).jpg` |
+| 6 | Taza mágica | `producto 1 (19).jpg` |
+| 8 | Rompecabezas 19x24 (12 piezas) | `producto 1 (3).jpg` |
+| 14 | Termo de acero tapa rosada 600 ml | `producto 1 (8).jpg` |
+| 16 | Taza blanca con tapa y base de silicón rosada | `producto 1 (16).jpg` |
+| 36 | Libreta | `producto 1 (14).jpg` |
+| 38 | Termo skinny | `producto 1 (9).jpg` |
+
+### 4.2 Cómo se optimizaron
+
+- Orientación EXIF corregida y metadatos eliminados.
+- Lado largo máximo: **1000 px** (sin ampliar imágenes pequeñas).
+- JPG con calidad ~82, optimizado y progresivo; WebP con calidad ~82.
+- Sin deformar ni recortar la foto: se conserva su proporción. La tarjeta usa `object-fit: cover` dentro de un marco 4:3, igual que antes.
+- Texto alternativo generado automáticamente con el nombre del producto y la ciudad, por ejemplo: `Termo doble tapa personalizado en Caracas` o `Taza mágica personalizada en Caracas`.
+- Si un archivo falta o falla, `js/products.js` retira el `<source>` WebP y muestra `img/placeholder-producto.svg`.
+
+### 4.3 Cómo agregar una foto nueva
+
+1. **No modifiques ni borres el original.** Cópialo o trabaja sobre una copia.
+2. Identifica el `id` del producto en `data/products.json`. Si el nombre del archivo no empieza por el id (por ejemplo, `producto 1 (20).jpg`), verifica visualmente a qué producto corresponde. Si hay duda, no lo asignes: anótalo en `docs/pendientes.md`.
+3. Optimiza dos copias:
+   - `img/productos/<id>.jpg`: lado largo máximo 1000 px, calidad ~82, orientación corregida.
+   - `img/productos/<id>.webp`: mismo encuadre y tamaño, calidad ~82.
+4. Reemplaza los archivos existentes conservando exactamente el nombre `<id>.jpg` / `<id>.webp`. No hace falta tocar el HTML ni el JSON.
+5. Quita ese producto de `docs/fotos-faltantes.md`.
+6. Sirve el sitio en local y comprueba que la tarjeta muestra la foto (en la pestaña Red debe cargarse `<id>.webp`) y que el `alt` tiene sentido.
+
+El texto alternativo se calcula en `js/products.js` (`buildProductAlt`). Si el nombre del producto no encaja con la concordancia automática (`personalizado` / `personalizada`), ajusta esa función.
+
+---
+
+## 5. Catálogo, categorías y filtros
+
+### 5.1 `data/products.json`
+
+Cada producto tiene estos campos:
 
 | Campo | Tipo | Descripción |
 | --- | --- | --- |
-| `id` | número | Identificador único. Define el nombre de la foto: `img/productos/<id>.jpg`. |
-| `nombre` | texto | Nombre visible del producto y texto que se envía en el mensaje de WhatsApp. |
-| `categoria` | texto | Categoría visible y usada por los filtros. |
-| `precio_usd` | número | Precio en USD. Si es `0`, la tarjeta muestra **"Consultar precio"**. |
-| `agotado` | booleano | Si es `true`, la tarjeta muestra el distintivo **"Agotado"** y el botón de pedido queda deshabilitado. |
+| `id` | número | Identificador único. Define el nombre de las fotos: `img/productos/<id>.jpg` y `.webp`. |
+| `nombre` | texto | Nombre visible y texto del mensaje de WhatsApp. |
+| `categoria` | texto | Categoría de primer nivel. |
+| `subcategoria` | texto | Subcategoría de segundo nivel. |
+| `precio_usd` | número | Precio en USD. Si es `0`, la tarjeta muestra **«Consultar precio»**. |
+| `agotado` | booleano | Si es `true`, muestra el distintivo **«Agotado»** y el botón de pedido queda deshabilitado. |
 
-Las tallas de las franelas (`S, M, L`) están dentro del `nombre` porque el esquema solicitado solo contempla esos cinco campos.
+Ejemplo:
 
-**Comportamiento actual del catálogo:**
+```json
+{
+  "id": 6,
+  "nombre": "Taza mágica",
+  "categoria": "Tazas",
+  "subcategoria": "Tazas mágicas",
+  "precio_usd": 10,
+  "agotado": false
+}
+```
 
-- Categorías y orden de los filtros se generan automáticamente según la primera aparición de cada `categoria` en el JSON: Tazas, Termos y vasos, Llaveros, Ropa y gorras, Hogar y papelería y Combos.
-- El filtro actualiza la URL, por ejemplo `catalogo.html?categoria=tazas`, para que el enlace se pueda compartir. El slug se calcula solo (minúsculas, sin acentos y con guiones).
-- Las tarjetas con `precio_usd: 0` muestran **"Consultar precio"** (Plato de cerámica grande y Plato de cerámica pequeño).
-- La tarjeta con `agotado: true` (Lámpara) muestra el distintivo **"Agotado"**, la imagen atenuada y un botón deshabilitado.
-- El botón de cada producto abre `https://wa.me/<WHATSAPP>?text=Hola, quiero pedir: <nombre del producto>`.
-- Los precios se muestran como `USD 6` o `USD 2,50` y llevan la nota "Precio referencial". Los textos de la página aclaran que están en USD y por confirmar.
+### 5.2 Categorías y subcategorías actuales
 
-**Para agregar o editar productos:**
+| Categoría | Subcategorías (ids) | Total |
+| --- | --- | --- |
+| Tazas | Tazas blancas (1, 7); Tazas mágicas (6); Tazas especiales (12, 16, 27) | 6 |
+| Termos y vasos | Termos (4, 14, 15, 38); Vasos (24) | 5 |
+| Llaveros | Llaveros de metal (13, 22, 23, 34); Llaveros de MDF (29); Llaveros destapadores (31) | 6 |
+| Ropa | Franelas (19, 21); Oversize (20); Suéteres (32); Boxers (37) | 5 |
+| Gorras | Gorras (3, 17, 18, 26) | 4 |
+| Hogar y escritorio | Mouse pads (9); Rompecabezas (8); Libretas (36); Platos de cerámica (10, 11); Lámparas (2) | 6 |
+| Combos | Combos (28, 30, 33) | 3 |
+| Empaque | Cajas para tazas (5) | 1 |
 
-1. Edita `data/products.json` con cuidado (comas, comillas y sin coma final antes de `]` o `}`).
-2. Si agregas un producto, usa un `id` nuevo y coloca su foto en `img/productos/<id>.jpg`.
-3. Si agregas una categoría nueva, aparecerá automáticamente como filtro.
-4. Si quieres cambiar los productos destacados de Inicio, edita `FEATURED_IDS` al inicio de `js/home.js` (por defecto `[6, 14, 20]`: Taza mágica, Termo de acero tapa rosada 600 ml y Franela oversize).
+> **Nota:** la asignación recibida menciona el id 25 dentro de Gorras, pero ese producto no existe en `data/products.json`. No se inventó; está registrado en `docs/pendientes.md`.
 
-### 4.2 Fotos de productos
+### 5.3 Cómo funcionan los filtros
 
-- Ruta y nombre: **`img/productos/<id>.jpg`** (por ejemplo, `img/productos/6.jpg` para la Taza mágica).
-- Formato recomendado: JPG, proporción 4:3 (por ejemplo, 1200 × 900 px), optimizado para web (idealmente menos de 300 KB).
-- Reemplaza el archivo existente conservando el mismo nombre; no hace falta cambiar el JSON.
-- Si un archivo falta o falla, `js/products.js` intenta mostrar `img/placeholder-producto.svg`. Ten en cuenta que, si el archivo no existe, el navegador registrará un 404 en la pestaña Red/Consola; por eso lo recomendable es **reemplazar** los JPG provisionales, no borrarlos.
-- Las fotos se cargan con `loading="lazy"` y `decoding="async"`. Las imágenes del encabezado y del hero se cargan de inmediato por estar sobre el pliegue.
+- **Nivel 1 (Categoría):** chips con contador por categoría (`Tazas 6`, `Termos y vasos 5`, etc.). En móvil son una fila deslizable horizontal para no desbordar la pantalla; en escritorio se envuelven en varias líneas.
+- **Nivel 2 (Subcategoría):** al elegir una categoría con más de una subcategoría aparece una segunda fila con sus chips y contadores. Las categorías con una sola subcategoría (Gorras, Combos, Empaque) no muestran segundo nivel.
+- Los productos se muestran agrupados por categoría y, dentro de cada una, por subcategoría, con contador visible en cada nivel.
+- **URLs compartibles:**
+  - `catalogo.html?categoria=tazas`
+  - `catalogo.html?categoria=tazas&subcategoria=tazas-especiales`
+  - `catalogo.html?categoria=ropa&subcategoria=oversize`
+  - Al elegir «Todas» se limpian ambos parámetros.
+- Los slugs se generan automáticamente a partir de `categoria` y `subcategoria` (minúsculas, sin acentos, con guiones).
+- Si la URL trae una categoría o subcategoría inexistente, se ignora y se muestra el nivel válido o todo el catálogo.
 
-### 4.3 Logo, favicon e imagen Open Graph
+### 5.4 Cómo agregar o editar productos
 
-- `img/logo.png`: versión optimizada del logo entregado (640 × 511 px, transparencia, ~100 KB). Se usa en cabecera, hero y pie.
-- `img/favicon.svg` + `img/favicon-32.png` + `img/apple-touch-icon.png`: favicon provisional con una "A" cian sobre fondo oscuro.
-- `img/og-image.jpg`: imagen 1200 × 630 px para compartir en redes (logo + "Sublimación & DTF" + "Caracas, Venezuela").
-- `img/placeholder-nosotros.svg`: ilustración neutral para el espacio de la foto de la pareja en `nosotros.html`.
-
----
-
-## 5. Textos, diseño y placeholders
-
-### 5.1 Paleta y tipografía provisionales
-
-Todo el diseño está gobernado por variables en **`css/variables.css`**:
-
-- Colores derivados del logo: negro profundo (`#070b10`), superficies grafito, cian (`#19dee8`), blanco y grises.
-- Tipografía: **Anton** para titulares y **Manrope** para texto e interfaz, autoalojadas en `fonts/`.
-- Cuando exista la paleta definitiva del logo, basta con actualizar los valores de `:root` en `css/variables.css`.
-
-### 5.2 Páginas
-
-| Página | Contenido principal |
-| --- | --- |
-| `index.html` | Hero con H1 neutral + comentario `[COMPLETAR]` para la frase principal, botones "Pedir por WhatsApp" y "Personaliza tu producto", 3 productos destacados, sección "Cómo pedir" (seña del 50 % y entrega en 3 a 4 días) y CTA final. |
-| `catalogo.html` | Carga `data/products.json`, filtros por categoría, 36 tarjetas, "Consultar precio", "Agotado" y botón de WhatsApp por producto. |
-| `nosotros.html` | Historia en primera persona del plural con párrafos neutrales y comentarios `[COMPLETAR]`, espacio para foto y sección "Lo que hacemos". |
-| `contacto.html` | Tarjetas de WhatsApp, Instagram, ubicación general (Caracas, Venezuela) y horario con `[COMPLETAR]`. |
-| `personaliza.html` | Página provisional con distintivo "Próximamente", explicación del editor visual futuro y formulario que arma un mensaje de WhatsApp con producto, texto y comentarios. |
-| `404.html` | Página de error con enlaces a Inicio, Catálogo y WhatsApp. |
-
-### 5.3 Accesibilidad y rendimiento
-
-- HTML semántico (`header`, `nav`, `main`, `footer`, `section`, `article`), un solo `h1` por página y jerarquía de encabezados.
-- Enlace "Saltar al contenido principal" visible al recibir foco.
-- Menú móvil con `button` + `aria-expanded` / `aria-controls`, cierre con `Escape` (devolviendo el foco al botón), clic fuera y clic en un enlace.
-- Foco visible en todos los controles, áreas táctiles de al menos 44 px y estados `aria-pressed` en los filtros, `aria-live` en resultados y `role="alert"` en errores del formulario.
-- Colores de texto con contraste AA sobre los fondos oscuros (el detalle está documentado en los comentarios de `variables.css` y se verificó con cálculo de luminancia).
-- Imágenes con atributos `alt`, `width`/`height` y `loading="lazy"` cuando corresponde.
-- Respeto a `prefers-reduced-motion`: se desactivan la cinta deslizante, las animaciones de aparición y las transiciones.
-- Sin librerías externas, sin fuentes remotas y sin peticiones a terceros: solo HTML, CSS, JS, fuentes locales e imágenes locales.
-- Si JavaScript está desactivado, el catálogo muestra un aviso con enlace a Contacto y el formulario no se envía.
+1. Edita `data/products.json` con comillas, comas correctas y sin coma final antes de `]` o `}`.
+2. Usa un `id` nuevo, un `nombre` claro, `categoria`, `subcategoria`, `precio_usd` y `agotado`.
+3. Agrega las fotos `img/productos/<id>.jpg` y `.webp`. Mientras no existan, se intentará mostrar el SVG de respaldo (y el navegador registrará un 404 en Red; lo ideal es poner al menos el placeholder).
+4. Las categorías y subcategorías nuevas aparecen automáticamente como filtros y se ordenan según su primera aparición en el JSON.
+5. Si quieres cambiar los 3 productos destacados de Inicio, edita `FEATURED_IDS` al inicio de `js/home.js` (por defecto `[6, 14, 20]`: Taza mágica, Termo de acero tapa rosada 600 ml y Franela oversize).
+6. Los precios siguen siendo referenciales y están por confirmar.
 
 ---
 
-## 6. Publicar en GitHub Pages (paso a paso)
+## 6. Favicon, SEO e indexación
 
-El repositorio ya está inicializado y con un primer commit en la rama `main`.
+### 6.1 Favicon
 
-1. Crea un repositorio **público** y vacío en GitHub llamado, por ejemplo, `al-capital-web`. No marques "Add a README" ni ".gitignore" para evitar conflictos.
-2. En la terminal, dentro de `al-capital-web`, conecta tu repositorio y sube el código:
+El set se genera a partir del isotipo **A.L** del logo (recortado, centrado con ~10 % de margen y sobre el fondo oscuro de la marca `#070b10`). Se conservaron los trazos cian y blancos para que «A.L» se lea mejor a 16 y 32 px, descartando los grises de fondo del logo.
+
+Archivos en la raíz:
+
+- `favicon.ico` (16, 32 y 48 px)
+- `favicon-32x32.png` y `favicon-48x48.png`
+- `favicon-192x192.png` y `favicon-512x512.png`
+- `apple-touch-icon.png` (180 px)
+- `site.webmanifest` (`name`: «A.L Capital Sublimación», `theme_color`: `#070b10`)
+
+Las seis páginas incluyen exactamente los mismos enlaces, con rutas absolutas de raíz y `?v=2`:
+
+```html
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest?v=2">
+```
+
+Los antiguos favicons provisionales de `img/` fueron eliminados.
+
+> **Importante para publicar:** estas rutas absolutas funcionan en un dominio propio, en Netlify o en un repositorio `usuario.github.io`. Si publicas en un GitHub Pages de proyecto (`https://usuario.github.io/al-capital-web/`), `/favicon.ico` apunta al dominio raíz y no al subdirectorio; en ese caso habría que usar rutas relativas o publicar en el repositorio raíz `usuario.github.io`.
+
+### 6.2 SEO
+
+- `title` y `meta description` únicos en las 6 páginas, con términos como «sublimación en Caracas», «DTF en Caracas» y «tazas y termos personalizados».
+- Open Graph y Twitter Card actualizados con el título y la descripción de cada página.
+- `robots.txt`: permite el rastreo e incluye `Sitemap: https://[COMPLETAR]/sitemap.xml`.
+- `sitemap.xml`: incluye Inicio, Catálogo, Nosotros, Contacto y Personaliza con `https://[COMPLETAR]/...` (no incluye 404).
+- Al publicar con dominio final, reemplaza `[COMPLETAR]` en `robots.txt`, `sitemap.xml` y añade `og:url` + URL absoluta de `og:image` / `twitter:image` en las seis páginas.
+
+---
+
+## 7. Publicar en GitHub Pages
+
+El repositorio local está en la rama `main`. Para publicarlo en la cuenta `leimartoro2700-debug` se creó el repositorio **`leimartoro2700-debug.github.io`**, de modo que el sitio queda en la raíz del dominio y las rutas `/favicon...` funcionan:
+
+```text
+https://leimartoro2700-debug.github.io/
+```
+
+Pasos equivalentes si necesitas recrearlo:
+
+1. Crea un repositorio público llamado `leimartoro2700-debug.github.io` (o usa uno existente).
+2. Desde la carpeta del proyecto:
 
    ```bash
-   git remote add origin https://github.com/TU_USUARIO/al-capital-web.git
+   git remote add origin https://github.com/leimartoro2700-debug/leimartoro2700-debug.github.io.git
    git push -u origin main
    ```
 
-   Si el repositorio ya tuviera un `origin` distinto, usa `git remote set-url origin ...`.
+3. En GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: main, carpeta / (root) → Save**.
+4. Espera 1–2 minutos y abre la URL. `404.html` se usa automáticamente.
 
-3. En GitHub, entra al repositorio y ve a **Settings → Pages**.
-4. En **Build and deployment**, elige **Source: Deploy from a branch**.
-5. Selecciona **Branch: main** y carpeta **/ (root)**. Pulsa **Save**.
-6. Espera 1–2 minutos (GitHub muestra el avance en la pestaña **Actions**). La URL quedará así:
-
-   ```text
-   https://TU_USUARIO.github.io/al-capital-web/
-   ```
-
-   Si el repositorio se llama `TU_USUARIO.github.io`, la URL será `https://TU_USUARIO.github.io/`.
-
-7. Abre la URL y comprueba Inicio, Catálogo, Nosotros, Contacto, Personaliza y una ruta inexistente (debe aparecer `404.html`).
-
-**Actualizaciones futuras:**
+Para actualizaciones futuras:
 
 ```bash
 git add .
@@ -220,97 +293,60 @@ git commit -m "Descripción del cambio"
 git push
 ```
 
-GitHub Pages vuelve a desplegar automáticamente en cada `push` a `main`.
+### Netlify (alternativa)
 
-> Si en vez de crear el repositorio vacío prefieres descargar el proyecto como ZIP y subirlo manualmente, GitHub Pages también funciona, pero el flujo recomendado es Git.
-
-### Después de publicar en GitHub Pages
-
-- Agrega `<meta property="og:url" content="https://TU_USUARIO.github.io/al-capital-web/">` en cada página y cambia `og:image` / `twitter:image` por la URL absoluta de `img/og-image.jpg`. En el código están marcados con comentarios `[COMPLETAR]`.
-- Verifica que `js/config.js` ya tenga el WhatsApp real y el Instagram real antes de difundir el enlace.
+1. En [app.netlify.com](https://app.netlify.com/) elige **Add new site → Import an existing project** y selecciona el repositorio.
+2. **Build command:** vacío. **Publish directory:** `.`.
+3. Publica. Netlify reconoce `404.html` automáticamente.
+4. También puedes usar [app.netlify.com/drop](https://app.netlify.com/drop) arrastrando la carpeta `al-capital-web` (publicación manual).
 
 ---
 
-## 7. Publicar en Netlify (paso a paso)
+## 8. PDF del sitio
 
-Netlify reconoce `404.html` automáticamente y no necesita comando de build.
+El PDF completo está en [`docs/pdf/al-capital-sublimacion-web.pdf`](docs/pdf/al-capital-sublimacion-web.pdf) (16 páginas): Inicio, Catálogo, Nosotros, Contacto, Personaliza tu producto y 404.
 
-### Opción A: conectado a GitHub (recomendado)
+Se generó con Chrome headless en formato de página 1240 × 1754 px (proporción A4, diseño de escritorio) y fondo oscuro. Para regenerarlo tras cambios de contenido:
 
-1. Sube primero el proyecto a GitHub (pasos 1 y 2 de la sección anterior).
-2. Entra a [app.netlify.com](https://app.netlify.com/) e inicia sesión.
-3. Pulsa **Add new site → Import an existing project**.
-4. Elige **GitHub**, autoriza el acceso y selecciona el repositorio `al-capital-web`.
-5. Configura:
-   - **Build command:** déjalo vacío.
-   - **Publish directory:** `.` (punto).
-6. Pulsa **Deploy site**. En unos segundos tendrás una URL parecida a `https://nombre-aleatorio.netlify.app`.
-7. Opcional: en **Site configuration → General → Site details → Change site name**, elige un subdominio como `al-capital-sublimacion.netlify.app`.
-
-Cada `git push` a la rama configurada (normalmente `main`) vuelve a desplegar el sitio automáticamente.
-
-### Opción B: publicación manual (arrastrar y soltar)
-
-1. Entra a [app.netlify.com/drop](https://app.netlify.com/drop).
-2. Arrastra la **carpeta** `al-capital-web` completa (no un archivo HTML suelto).
-3. Netlify publicará el sitio y te dará una URL inmediata.
-
-> La opción manual es útil para una prueba rápida, pero cada cambio requiere volver a arrastrar la carpeta. Para el día a día, usa la Opción A.
-
-### Después de publicar en Netlify
-
-- Actualiza `og:url`, `og:image` y `twitter:image` con la URL absoluta de tu dominio de Netlify (o dominio propio).
-- Si más adelante conectas un dominio propio, actualiza esas mismas URL absolutas.
+1. Sirve el sitio con `python -m http.server 8000`.
+2. Abre cada página en Chrome y usa **Imprimir → Guardar como PDF** con fondo gráfico activado, o genera los PDF con una herramienta de automatización y únelos en el mismo orden.
 
 ---
 
-## 8. Pruebas realizadas
+## 9. Pruebas realizadas
 
-Se verificó el sitio publicado en un servidor local con Chrome headless (Playwright) en escritorio (1440 px) y móvil (390 px), además de comprobar desbordamiento horizontal en 320, 360, 768, 1024 y 1920 px:
+Comprobado con Chrome headless (Playwright) sirviendo el sitio con `python -m http.server 8000`:
 
-- Las 6 páginas cargan con HTTP 200, sin errores de JavaScript, sin errores en consola, sin peticiones fallidas y sin respuestas 404/500.
-- Todos los enlaces internos (incluido el ancla `index.html#como-pedir`) resuelven correctamente.
-- El catálogo muestra los 36 productos, 6 grupos y 7 filtros (Todos + 6 categorías). Los filtros actualizan tarjetas, texto de estado, `aria-pressed` y URL; los enlaces profundos `?categoria=...` funcionan.
-- "Consultar precio" aparece exactamente en los 2 productos con precio 0; "Agotado" aparece en la Lámpara con botón deshabilitado.
-- Los 35 botones de productos disponibles generan enlaces `wa.me` con el mensaje `Hola, quiero pedir: <producto>` correctamente codificado; el producto agotado muestra un botón deshabilitado.
-- El formulario de Personaliza valida el producto, arma el mensaje con producto/texto/comentarios, genera el enlace de WhatsApp y oculta el resultado si se editan los campos.
-- El menú móvil abre/cierra con botón, `Escape`, clic fuera y clic en enlaces; el enlace "Saltar al contenido" recibe foco y funciona con teclado.
-- Se probó el sitio con `js/config.js` modificado (WhatsApp e Instagram reales de prueba): los enlaces y el texto de Instagram se actualizan correctamente.
-- Se probó el estado de error del catálogo y el botón "Reintentar".
-- Se probó `prefers-reduced-motion` y la carga diferida de imágenes.
-
----
-
-## 9. Pendientes `[COMPLETAR]`
-
-Busca `[COMPLETAR` en el proyecto para localizar cada punto. Los marcadores están en comentarios HTML o en `js/config.js` y no se muestran como texto crudo al visitante.
-
-| # | Archivo | Marcador o dato pendiente | Qué hacer |
-| --- | --- | --- | --- |
-| 1 | `js/config.js` | `WHATSAPP = "58XXXXXXXXXX"` | Escribir el número real con código de país, sin `+`, espacios ni guiones (ejemplo: `"584121234567"`). |
-| 2 | `js/config.js` | `INSTAGRAM = "[COMPLETAR]"` | Escribir la URL completa del perfil de Instagram. Mientras falte, se muestra un texto neutral. |
-| 3 | `index.html` | `[COMPLETAR]` Frase principal del hero (comentario antes del `h1`) | Sustituir el H1 neutral "Sublimación & DTF en Caracas" por la frase principal definitiva. |
-| 4 | `nosotros.html` | `[COMPLETAR]` Cómo empezó A.L Capital | Reemplazar el párrafo neutral por la historia real, en primera persona del plural. |
-| 5 | `nosotros.html` | `[COMPLETAR]` Nombres de la pareja fundadora | Escribir sus nombres y una breve presentación. |
-| 6 | `nosotros.html` | `[COMPLETAR]` Anécdota o momento clave (opcional) | Agregar una anécdota o eliminar ese párrafo si no se desea. |
-| 7 | `nosotros.html` | `[COMPLETAR]` Foto real de la pareja | Reemplazar `img/placeholder-nosotros.svg` por la foto definitiva, actualizar `src`, `alt` y el pie de foto. |
-| 8 | `contacto.html` | `[COMPLETAR]` Horario de atención | Cambiar "Por confirmar" y el texto neutral por los días y horas reales. |
-| 9 | `contacto.html` | `[COMPLETAR]` Dirección exacta, zona o punto de entrega (opcional) | Agregar el dato solo si se decide publicar; la ubicación general ya indica Caracas, Venezuela. |
-| 10 | `catalogo.html` | `[COMPLETAR]` Fotos reales de los productos | Reemplazar los 36 JPG provisionales de `img/productos/<id>.jpg` por fotos reales, conservando el nombre. |
-| 11 | Las 6 páginas HTML (`<head>`) | `[COMPLETAR]` `og:url` y URL absoluta de `og:image` | Al publicar el sitio, agregar `og:url` y usar la URL absoluta de `img/og-image.jpg` en Open Graph y Twitter Card. |
-
-### Datos a confirmar que no llevan marcador `[COMPLETAR]`
-
-- **Precios:** todos los precios de `data/products.json` son referenciales y la interfaz indica "por confirmar". Confírmalos antes de publicar.
-- **Disponibilidad:** solo la Lámpara está marcada como `agotado: true`. Actualiza ese valor cuando cambie el inventario.
-- **Fotos reales:** mientras no reemplaces los JPG provisionales, las tarjetas mostrarán el diseño "Foto próximamente".
-- **Logo y paleta:** el logo usado es el entregado; los colores de `css/variables.css` son provisionales y derivados de ese logo.
+- Las 6 páginas cargan con HTTP 200, sin errores de JavaScript, sin errores de consola ni respuestas 404/500.
+- Todos los enlaces internos y anclas funcionan.
+- Todos los enlaces `wa.me` usan `584268159233` y mensaje prellenado; todos los `tel:` usan `tel:+584268159233`.
+- El número `0426-815 9233` aparece en cabecera de escritorio, pie, hero de Inicio, Contacto y botón flotante móvil.
+- JSON-LD `LocalBusiness` válido en `index.html` y `contacto.html`.
+- Las 36 tarjetas cargan su imagen (`<id>.webp` mediante `<picture>`), incluidas las 8 fotos reales y los 28 placeholders; textos alternativos descriptivos con «en Caracas».
+- Filtros de dos niveles probados en escritorio (1440 px) y móvil (390, 360 y 320 px): contadores, URLs compartibles, categorías con una sola subcategoría, enlaces profundos inválidos y ausencia de desbordamiento horizontal.
+- «Consultar precio» en los 2 platos con precio 0 y «Agotado» con botón deshabilitado en la Lámpara.
+- Formulario de Personaliza: validación, mensaje con producto/texto/comentarios y enlace de WhatsApp.
+- Menú móvil accesible (botón, `Escape`, clic fuera, clic en enlaces), enlace «Saltar al contenido» y `prefers-reduced-motion`.
+- Favicon: los 5 enlaces del `<head>` son iguales en las 6 páginas, resuelven 200, el ICO contiene 16/32/48 px y el manifest tiene `name` y `theme_color` correctos.
 
 ---
 
-## 10. Créditos y licencias
+## 10. Pendientes
 
-- **Logo:** imagen proporcionada por A.L Capital Sublimación; se optimizó para web sin modificar su diseño.
+Consulta [`docs/pendientes.md`](docs/pendientes.md) para el detalle completo. Resumen:
+
+- Confirmar el destino de las **11 fotos originales no utilizadas** (puzles de corazón, mouse pads rectangulares, termos infantiles, tazas con cuchara, etc.).
+- Confirmar el **id 25 de Gorras** (no existe en el catálogo) y si hay duplicados entre los **llaveros de metal** (13, 22, 23 y 34).
+- Completar `[COMPLETAR]`: Instagram, frase principal del hero, historia/nombres/anécdota/foto de la pareja, horario y dirección exacta opcional.
+- Completar el dominio final en `robots.txt`, `sitemap.xml` y las URLs absolutas de Open Graph.
+- Sustituir las 28 fotos placeholder por fotos reales (ver [`docs/fotos-faltantes.md`](docs/fotos-faltantes.md)).
+- Confirmar los precios referenciales.
+
+---
+
+## 11. Créditos y licencias
+
+- **Logo:** proporcionado por A.L Capital Sublimación; se optimizó para web sin modificar su diseño.
 - **Tipografías:** Anton y Manrope, bajo SIL Open Font License, autoalojadas en `fonts/`.
 - **Iconos:** WhatsApp e Instagram basados en los trazos de Simple Icons (CC0); el resto son SVG propios.
 - **Ilustraciones de respaldo:** `placeholder-producto.svg` y `placeholder-nosotros.svg` son creaciones propias para este sitio.

@@ -94,8 +94,10 @@ No se eliminó ni modificó ningún precio, nombre o disponibilidad.
 - `catalogo.html`: nota de fotos reales (la lista de cuáles faltan está en `docs/fotos-faltantes.md`).
 - `<head>` de las seis páginas: `og:url` y URL absoluta de `og:image` / `twitter:image` cuando exista el dominio final.
 
-### 3.2 Dominio y GitHub Pages
+### 3.2 Dominio, publicación y PDF
 
-- `robots.txt` y `sitemap.xml` usan `https://[COMPLETAR]/...` como dominio provisional; deben actualizarse con el dominio real.
-- Los `<link rel="icon">` usan rutas absolutas de raíz (`/favicon.ico?v=2`, etc.) según lo solicitado. En un GitHub Pages de proyecto (`https://usuario.github.io/repo/`) esas rutas apuntan al dominio raíz y no al subdirectorio; funcionan en dominio propio, en Netlify o en un repositorio `usuario.github.io`.
+- `robots.txt` y `sitemap.xml` usan `https://[COMPLETAR]/...` como dominio provisional; deben actualizarse con el dominio real cuando se confirme.
+- Los `<link rel="icon">` usan rutas absolutas de raíz (`/favicon.ico?v=2`, etc.) según lo solicitado. Para que funcionen, el sitio se publica en el repositorio raíz `leimartoro2700-debug.github.io` (URL `https://leimartoro2700-debug.github.io/`), en un dominio propio o en Netlify. Si se mueve a un GitHub Pages de proyecto (`https://usuario.github.io/repo/`), hay que cambiar esas rutas o el manifest.
+- Las etiquetas `og:url` y las URL absolutas de `og:image` / `twitter:image` siguen pendientes de completarse con el dominio final.
+- El PDF completo del sitio está en `docs/pdf/al-capital-sublimacion-web.pdf` (16 páginas). Si cambia el contenido, conviene regenerarlo.
 - Los precios siguen siendo referenciales y están por confirmar.
