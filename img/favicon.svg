@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="A.L Capital">
-  <rect width="64" height="64" rx="15" fill="#070B10"/>
-  <rect x="3" y="3" width="58" height="58" rx="12" fill="none" stroke="#19DEE8" stroke-width="2" opacity=".5"/>
-  <path fill-rule="evenodd" clip-rule="evenodd" d="M11.5 50L26.6 13.5H36.6L51.5 50H41.4L37.9 41H25.1L21.7 50H11.5ZM28 33.6H35.2L31.6 24L28 33.6Z" fill="#19DEE8"/>
-  <circle cx="50.5" cy="15" r="4.4" fill="#F5F8FB"/>
-</svg>

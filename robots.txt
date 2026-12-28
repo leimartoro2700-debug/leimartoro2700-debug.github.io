@@ -1,0 +1,6 @@
+# A.L Capital Sublimación — robots.txt
+User-agent: *
+Allow: /
+
+# [COMPLETAR] Dominio final: sustituir https://[COMPLETAR] por el dominio real del sitio.
+Sitemap: https://[COMPLETAR]/sitemap.xml

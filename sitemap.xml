@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- [COMPLETAR] Dominio final: reemplazar https://[COMPLETAR] por el dominio real en todas las URLs. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://[COMPLETAR]/index.html</loc>
+  </url>
+  <url>
+    <loc>https://[COMPLETAR]/catalogo.html</loc>
+  </url>
+  <url>
+    <loc>https://[COMPLETAR]/nosotros.html</loc>
+  </url>
+  <url>
+    <loc>https://[COMPLETAR]/contacto.html</loc>
+  </url>
+  <url>
+    <loc>https://[COMPLETAR]/personaliza.html</loc>
+  </url>
+</urlset>
