@@ -34,18 +34,29 @@
     return "tel:+" + getWhatsAppNumber().replace(/\D/g, "");
   }
 
-  function getInstagramUrl() {
-    var raw = typeof INSTAGRAM === "string" ? INSTAGRAM.trim() : "";
+  function resolveSocialUrl(rawValue, baseUrl, keepAt) {
+    var raw = typeof rawValue === "string" ? rawValue.trim() : "";
     if (!raw || raw === PLACEHOLDER) {
       return "";
     }
     if (/^https?:\/\//i.test(raw)) {
       return raw;
     }
-    return "https://www.instagram.com/" + raw.replace(/^@+/, "");
+    var handle = raw.replace(/^@+/, "");
+    return baseUrl.replace(/\/+$/, "") + "/" + (keepAt ? "@" : "") + handle;
   }
 
-  function getInstagramHandle(url) {
+  function getInstagramUrl() {
+    var raw = typeof INSTAGRAM === "string" ? INSTAGRAM : "";
+    return resolveSocialUrl(raw, "https://www.instagram.com", false);
+  }
+
+  function getTikTokUrl() {
+    var raw = typeof TIKTOK === "string" ? TIKTOK : "";
+    return resolveSocialUrl(raw, "https://www.tiktok.com", true);
+  }
+
+  function getSocialHandle(url) {
     if (!url) {
       return "";
     }
@@ -86,13 +97,12 @@
   }
 
   /* ------------------------------------------------------------------------
-     Enlaces de Instagram (con texto neutral si aún no hay URL)
+     Enlaces de redes sociales (Instagram y TikTok)
      ------------------------------------------------------------------------ */
-  function initInstagramLinks() {
-    var url = getInstagramUrl();
-    var handle = getInstagramHandle(url);
+  function initSocialNetwork(name, url) {
+    var handle = getSocialHandle(url);
 
-    var links = document.querySelectorAll("[data-instagram-link]");
+    var links = document.querySelectorAll("[data-" + name + "-link]");
     Array.prototype.forEach.call(links, function (link) {
       if (url) {
         link.setAttribute("href", url);
@@ -105,15 +115,27 @@
       }
     });
 
-    var handles = document.querySelectorAll("[data-instagram-handle]");
+    var handles = document.querySelectorAll("[data-" + name + "-handle]");
     Array.prototype.forEach.call(handles, function (el) {
       el.textContent = handle ? "· " + handle : "";
     });
 
-    var fallbacks = document.querySelectorAll("[data-instagram-fallback]");
+    var plainHandles = document.querySelectorAll("[data-" + name + "-handle-plain]");
+    Array.prototype.forEach.call(plainHandles, function (el) {
+      if (handle) {
+        el.textContent = handle;
+      }
+    });
+
+    var fallbacks = document.querySelectorAll("[data-" + name + "-fallback]");
     Array.prototype.forEach.call(fallbacks, function (el) {
       el.hidden = Boolean(url);
     });
+  }
+
+  function initSocialLinks() {
+    initSocialNetwork("instagram", getInstagramUrl());
+    initSocialNetwork("tiktok", getTikTokUrl());
   }
 
   /* ------------------------------------------------------------------------
@@ -268,7 +290,9 @@
     getWhatsAppNumber: getWhatsAppNumber,
     getWhatsAppDisplay: getWhatsAppDisplay,
     getInstagramUrl: getInstagramUrl,
-    getInstagramHandle: getInstagramHandle
+    getInstagramHandle: getSocialHandle,
+    getTikTokUrl: getTikTokUrl,
+    getTikTokHandle: getSocialHandle
   };
 
   function init() {
@@ -276,7 +300,7 @@
     initHeaderScroll();
     initYear();
     initWhatsAppLinks();
-    initInstagramLinks();
+    initSocialLinks();
     initReveal();
   }
 

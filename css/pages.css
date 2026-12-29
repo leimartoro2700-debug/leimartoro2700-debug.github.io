@@ -1033,6 +1033,12 @@
   width: 100%;
 }
 
+.contact-card__wide-body {
+  display: grid;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
 .contact-card__soon {
   display: inline-flex;
   align-items: center;
@@ -1084,6 +1090,29 @@
   .contact-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25rem;
+  }
+
+  .contact-card--wide {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.15rem;
+  }
+
+  .contact-card--wide .icon-tile {
+    margin-bottom: 0;
+  }
+
+  .contact-card__wide-body {
+    flex: 1;
+  }
+
+  .contact-card--wide .contact-card__actions {
+    flex: none;
+    flex-direction: row;
+    align-items: center;
+    margin-top: 0;
+    padding-top: 0;
   }
 
   .contact-notes {
