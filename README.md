@@ -6,8 +6,10 @@ Hecho con **HTML, CSS y JavaScript vanilla**, sin frameworks, sin dependencias e
 
 - **WhatsApp / teléfono:** 0426-815 9233 (`https://wa.me/584268159233`)
 - **Ubicación general:** Caracas, Venezuela
-- **Instagram:** pendiente (`[COMPLETAR]` en `js/config.js`)
+- **Instagram:** [@alcapitalsubliminacion](https://www.instagram.com/alcapitalsubliminacion/)
+- **TikTok:** [@alcapitalsubliminacion](https://www.tiktok.com/@alcapitalsubliminacion)
 - **PDF del sitio:** [`docs/pdf/al-capital-sublimacion-web.pdf`](docs/pdf/al-capital-sublimacion-web.pdf)
+- **Plan de lanzamiento (finales de enero):** [`docs/plan-lanzamiento.md`](docs/plan-lanzamiento.md)
 
 ---
 
@@ -18,7 +20,7 @@ al-capital-web/
 ├── index.html                  Inicio: hero, 3 destacados, cómo pedir y CTA
 ├── catalogo.html               Catálogo con filtros de categoría y subcategoría
 ├── nosotros.html               Historia de la pareja fundadora y espacio para su foto
-├── contacto.html               WhatsApp, teléfono, Instagram, ubicación y horario
+├── contacto.html               WhatsApp, teléfono, Instagram, TikTok, ubicación y horario
 ├── personaliza.html            Página provisional "Próximamente" + formulario de WhatsApp
 ├── 404.html                    Página de error (GitHub Pages y Netlify la usan automáticamente)
 ├── favicon.ico                 Favicon multi-tamaño (16, 32 y 48 px)
@@ -38,8 +40,8 @@ al-capital-web/
 │   ├── components.css          Cabecera, navegación, pie, botones, tarjetas y botón flotante
 │   └── pages.css               Estilos específicos de cada página
 ├── js/
-│   ├── config.js               WHATSAPP, WHATSAPP_DISPLAY e INSTAGRAM (fuente de verdad)
-│   ├── main.js                 Menú, año automático, WhatsApp/teléfono/Instagram, animaciones
+│   ├── config.js               WHATSAPP, WHATSAPP_DISPLAY, INSTAGRAM y TIKTOK (fuente de verdad)
+│   ├── main.js                 Menú, año automático, WhatsApp/teléfono/redes sociales, animaciones
 │   ├── products.js             Carga de productos, agrupación y tarjetas con <picture>
 │   ├── home.js                 Selección de los 3 productos destacados de Inicio
 │   ├── catalogo.js             Filtros de dos niveles, URL compartible y estados de carga/error
@@ -60,8 +62,9 @@ al-capital-web/
 └── docs/
     ├── pendientes.md           Decisiones abiertas, fotos no usadas y productos duplicados
     ├── fotos-faltantes.md      Productos que aún no tienen foto real
+    ├── plan-lanzamiento.md     Plan y requisitos para lanzar a finales de enero
     └── pdf/
-        └── al-capital-sublimacion-web.pdf   PDF completo del sitio (16 páginas)
+        └── al-capital-sublimacion-web.pdf   PDF completo del sitio
 ```
 
 ---
@@ -83,23 +86,25 @@ Abre `http://localhost:8000`. Para detenerlo, pulsa `Ctrl + C`.
 
 ---
 
-## 3. Configuración: WhatsApp, teléfono e Instagram
+## 3. Configuración: WhatsApp, teléfono, Instagram y TikTok
 
-Toda la configuración de contacto está en **`js/config.js`**:
+Toda la configuración de contacto y redes está en **`js/config.js`**:
 
 ```js
 const WHATSAPP = "584268159233";
 const WHATSAPP_DISPLAY = "0426-815 9233";
-const INSTAGRAM = "[COMPLETAR]";
+const INSTAGRAM = "@alcapitalsubliminacion";
+const TIKTOK = "@alcapitalsubliminacion";
 ```
 
 | Variable | Uso |
 | --- | --- |
 | `WHATSAPP` | Número internacional sin `+`, espacios ni guiones. Se usa para todos los enlaces `https://wa.me/584268159233?text=...` y para construir los enlaces telefónicos `tel:+584268159233`. |
 | `WHATSAPP_DISPLAY` | Número escrito que se muestra en el sitio: `0426-815 9233`. |
-| `INSTAGRAM` | URL completa del perfil (o `@usuario`). Mientras sea `"[COMPLETAR]"`, los enlaces de Instagram se ocultan y se muestra un texto neutral. |
+| `INSTAGRAM` | Usuario con `@` o URL completa. El sitio construye `https://www.instagram.com/alcapitalsubliminacion` y muestra `@alcapitalsubliminacion`. |
+| `TIKTOK` | Usuario con `@` o URL completa. El sitio construye `https://www.tiktok.com/@alcapitalsubliminacion` y muestra `@alcapitalsubliminacion`. |
 
-**Una sola fuente de verdad:** los botones y enlaces del sitio usan atributos `data-wa` (se convierten en `wa.me`), `data-whatsapp-display` (muestran `WHATSAPP_DISPLAY`) y `data-tel` (se convierten en `tel:+...`). No hay números escritos a mano en los enlaces del HTML.
+**Una sola fuente de verdad:** los botones y enlaces del sitio usan atributos `data-wa` (se convierten en `wa.me`), `data-whatsapp-display` (muestran `WHATSAPP_DISPLAY`), `data-tel` (se convierten en `tel:+...`), `data-instagram-link` / `data-tiktok-link` (enlaces de redes) y `data-instagram-handle` / `data-tiktok-handle` (usuarios mostrados). No hay números ni usuarios escritos a mano en los enlaces del HTML.
 
 **Dónde se muestra el número:**
 
@@ -109,7 +114,9 @@ const INSTAGRAM = "[COMPLETAR]";
 4. Página de Contacto: tarjeta de WhatsApp con número, botón de WhatsApp y botón de llamada.
 5. Botón flotante de WhatsApp en móvil (hasta 959 px), visible en todas las páginas.
 
-**JSON-LD:** `index.html` y `contacto.html` incluyen datos estructurados `LocalBusiness` con `name`, `telephone` (`+584268159233`), `addressLocality` (`Caracas`) y `addressCountry` (`VE`). Si cambia el número en `js/config.js`, actualiza también el `telephone` del JSON-LD.
+**Redes sociales:** Instagram y TikTok aparecen en el pie de las seis páginas y como tarjetas propias en Contacto, con enlace directo a `@alcapitalsubliminacion`. Si el usuario cambia en `js/config.js`, los enlaces y los textos `@...` se actualizan solos.
+
+**JSON-LD:** `index.html` y `contacto.html` incluyen datos estructurados `LocalBusiness` con `name`, `telephone` (`+584268159233`), `addressLocality` (`Caracas`), `addressCountry` (`VE`) y `sameAs` con Instagram y TikTok. Si cambia el número o las redes en `js/config.js`, actualiza también el JSON-LD.
 
 ---
 
@@ -138,9 +145,10 @@ const INSTAGRAM = "[COMPLETAR]";
 ### 4.2 Cómo se optimizaron
 
 - Orientación EXIF corregida y metadatos eliminados.
-- Lado largo máximo: **1000 px** (sin ampliar imágenes pequeñas).
-- JPG con calidad ~82, optimizado y progresivo; WebP con calidad ~82.
-- Sin deformar ni recortar la foto: se conserva su proporción. La tarjeta usa `object-fit: cover` dentro de un marco 4:3, igual que antes.
+- **Composición de tarjeta 4:3 de 1000 × 750 px para las 8 fotos reales:** la foto completa se coloca centrada y sin deformarse (máximo 900 × 670 px) sobre la misma foto ampliada, desenfocada y oscurecida como fondo. Así el producto se ve completo, sin recortes, y la tarjeta mantiene su proporción 4:3.
+- JPG con calidad ~82, optimizado y progresivo; WebP con calidad ~82. Los placeholders miden 640 × 480 px (también 4:3).
+- La tarjeta usa `object-fit: cover` dentro de un marco 4:3. Como la foto ya es 4:3, no se recorta nada en reposo.
+- **Zoom con el ratón estable:** solo se activa en equipos con puntero fino y hover real (`@media (hover: hover) and (pointer: fine)`): la tarjeta se eleva 3 px y la imagen escala suavemente a 1.06 en 620 ms, sin mover el layout. En pantallas táctiles no queda zoom ni elevación «pegados», y los productos agotados no hacen zoom. El margen de la composición (40 px arriba/abajo) evita que el zoom corte el producto.
 - Texto alternativo generado automáticamente con el nombre del producto y la ciudad, por ejemplo: `Termo doble tapa personalizado en Caracas` o `Taza mágica personalizada en Caracas`.
 - Si un archivo falta o falla, `js/products.js` retira el `<source>` WebP y muestra `img/placeholder-producto.svg`.
 
@@ -148,12 +156,13 @@ const INSTAGRAM = "[COMPLETAR]";
 
 1. **No modifiques ni borres el original.** Cópialo o trabaja sobre una copia.
 2. Identifica el `id` del producto en `data/products.json`. Si el nombre del archivo no empieza por el id (por ejemplo, `producto 1 (20).jpg`), verifica visualmente a qué producto corresponde. Si hay duda, no lo asignes: anótalo en `docs/pendientes.md`.
-3. Optimiza dos copias:
-   - `img/productos/<id>.jpg`: lado largo máximo 1000 px, calidad ~82, orientación corregida.
-   - `img/productos/<id>.webp`: mismo encuadre y tamaño, calidad ~82.
+3. Prepara la imagen de tarjeta:
+   - Lienzo de **1000 × 750 px** (4:3) con fondo oscuro o con la misma foto desenfocada.
+   - Coloca la foto completa centrada, sin deformar, dentro de un área máxima de 900 × 670 px (deja ~40 px arriba y abajo para que el zoom no corte el producto).
+   - Guarda `img/productos/<id>.jpg` (calidad ~82, orientación corregida) y `img/productos/<id>.webp` (misma imagen, calidad ~82).
 4. Reemplaza los archivos existentes conservando exactamente el nombre `<id>.jpg` / `<id>.webp`. No hace falta tocar el HTML ni el JSON.
 5. Quita ese producto de `docs/fotos-faltantes.md`.
-6. Sirve el sitio en local y comprueba que la tarjeta muestra la foto (en la pestaña Red debe cargarse `<id>.webp`) y que el `alt` tiene sentido.
+6. Sirve el sitio en local y comprueba que la tarjeta muestra la foto completa (en la pestaña Red debe cargarse `<id>.webp`) y que el `alt` tiene sentido.
 
 El texto alternativo se calcula en `js/products.js` (`buildProductAlt`). Si el nombre del producto no encaja con la concordancia automática (`personalizado` / `personalizada`), ajusta esa función.
 
@@ -221,7 +230,7 @@ Ejemplo:
 2. Usa un `id` nuevo, un `nombre` claro, `categoria`, `subcategoria`, `precio_usd` y `agotado`.
 3. Agrega las fotos `img/productos/<id>.jpg` y `.webp`. Mientras no existan, se intentará mostrar el SVG de respaldo (y el navegador registrará un 404 en Red; lo ideal es poner al menos el placeholder).
 4. Las categorías y subcategorías nuevas aparecen automáticamente como filtros y se ordenan según su primera aparición en el JSON.
-5. Si quieres cambiar los 3 productos destacados de Inicio, edita `FEATURED_IDS` al inicio de `js/home.js` (por defecto `[6, 14, 20]`: Taza mágica, Termo de acero tapa rosada 600 ml y Franela oversize).
+5. Si quieres cambiar los 3 productos destacados de Inicio, edita `FEATURED_IDS` al inicio de `js/home.js` (por defecto `[6, 14, 36]`: Taza mágica, Termo de acero tapa rosada 600 ml y Libreta; los tres ya tienen foto real).
 6. Los precios siguen siendo referenciales y están por confirmar.
 
 ---
@@ -304,7 +313,7 @@ git push
 
 ## 8. PDF del sitio
 
-El PDF completo está en [`docs/pdf/al-capital-sublimacion-web.pdf`](docs/pdf/al-capital-sublimacion-web.pdf) (16 páginas): Inicio, Catálogo, Nosotros, Contacto, Personaliza tu producto y 404.
+El PDF completo está en [`docs/pdf/al-capital-sublimacion-web.pdf`](docs/pdf/al-capital-sublimacion-web.pdf) (17 páginas): Inicio, Catálogo, Nosotros, Contacto, Personaliza tu producto y 404.
 
 Se generó con Chrome headless en formato de página 1240 × 1754 px (proporción A4, diseño de escritorio) y fondo oscuro. Para regenerarlo tras cambios de contenido:
 
@@ -321,13 +330,17 @@ Comprobado con Chrome headless (Playwright) sirviendo el sitio con `python -m ht
 - Todos los enlaces internos y anclas funcionan.
 - Todos los enlaces `wa.me` usan `584268159233` y mensaje prellenado; todos los `tel:` usan `tel:+584268159233`.
 - El número `0426-815 9233` aparece en cabecera de escritorio, pie, hero de Inicio, Contacto y botón flotante móvil.
-- JSON-LD `LocalBusiness` válido en `index.html` y `contacto.html`.
-- Las 36 tarjetas cargan su imagen (`<id>.webp` mediante `<picture>`), incluidas las 8 fotos reales y los 28 placeholders; textos alternativos descriptivos con «en Caracas».
+- JSON-LD `LocalBusiness` válido en `index.html` y `contacto.html`, con `sameAs` a Instagram y TikTok.
+- Instagram y TikTok (`@alcapitalsubliminacion`) visibles en el pie de las 6 páginas y como tarjetas en Contacto; los enlaces se generan desde `js/config.js`.
+- Las 36 tarjetas cargan su imagen (`<id>.webp` mediante `<picture>`), incluidas las 8 fotos reales (composición 4:3 de 1000 × 750 px) y los 28 placeholders; textos alternativos descriptivos con «en Caracas».
+- Zoom con ratón probado en escritorio (escala 1 → 1.06 → 1 con transición suave y sin mover el layout), desactivado en táctil y en productos agotados.
 - Filtros de dos niveles probados en escritorio (1440 px) y móvil (390, 360 y 320 px): contadores, URLs compartibles, categorías con una sola subcategoría, enlaces profundos inválidos y ausencia de desbordamiento horizontal.
 - «Consultar precio» en los 2 platos con precio 0 y «Agotado» con botón deshabilitado en la Lámpara.
 - Formulario de Personaliza: validación, mensaje con producto/texto/comentarios y enlace de WhatsApp.
 - Menú móvil accesible (botón, `Escape`, clic fuera, clic en enlaces), enlace «Saltar al contenido» y `prefers-reduced-motion`.
+- Contacto probado en escritorio y móvil (5 tarjetas, con Horario a ancho completo en escritorio) sin desbordamiento horizontal.
 - Favicon: los 5 enlaces del `<head>` son iguales en las 6 páginas, resuelven 200, el ICO contiene 16/32/48 px y el manifest tiene `name` y `theme_color` correctos.
+- Verificado también en el sitio publicado (`https://leimartoro2700-debug.github.io/`): páginas, iconos, filtros, fotos y PDF responden correctamente.
 
 ---
 
@@ -337,10 +350,11 @@ Consulta [`docs/pendientes.md`](docs/pendientes.md) para el detalle completo. Re
 
 - Confirmar el destino de las **11 fotos originales no utilizadas** (puzles de corazón, mouse pads rectangulares, termos infantiles, tazas con cuchara, etc.).
 - Confirmar el **id 25 de Gorras** (no existe en el catálogo) y si hay duplicados entre los **llaveros de metal** (13, 22, 23 y 34).
-- Completar `[COMPLETAR]`: Instagram, frase principal del hero, historia/nombres/anécdota/foto de la pareja, horario y dirección exacta opcional.
+- Completar `[COMPLETAR]`: frase principal del hero, historia/nombres/anécdota/foto de la pareja, horario y dirección exacta opcional.
 - Completar el dominio final en `robots.txt`, `sitemap.xml` y las URLs absolutas de Open Graph.
 - Sustituir las 28 fotos placeholder por fotos reales (ver [`docs/fotos-faltantes.md`](docs/fotos-faltantes.md)).
 - Confirmar los precios referenciales.
+- Consultar [`docs/plan-lanzamiento.md`](docs/plan-lanzamiento.md) para el calendario y los requisitos de lanzamiento de finales de enero.
 
 ---
 
@@ -348,6 +362,6 @@ Consulta [`docs/pendientes.md`](docs/pendientes.md) para el detalle completo. Re
 
 - **Logo:** proporcionado por A.L Capital Sublimación; se optimizó para web sin modificar su diseño.
 - **Tipografías:** Anton y Manrope, bajo SIL Open Font License, autoalojadas en `fonts/`.
-- **Iconos:** WhatsApp e Instagram basados en los trazos de Simple Icons (CC0); el resto son SVG propios.
+- **Iconos:** WhatsApp, Instagram y TikTok basados en los trazos de Simple Icons (CC0); el resto son SVG propios.
 - **Ilustraciones de respaldo:** `placeholder-producto.svg` y `placeholder-nosotros.svg` son creaciones propias para este sitio.
 - **Código:** HTML, CSS y JavaScript propios, sin librerías de terceros.

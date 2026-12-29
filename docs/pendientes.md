@@ -87,17 +87,18 @@ No se eliminó ni modificó ningún precio, nombre o disponibilidad.
 
 ### 3.1 Contenido marcado con `[COMPLETAR]`
 
-- `js/config.js`: `INSTAGRAM = "[COMPLETAR]"`. Mientras falte, el pie y Contacto muestran un texto neutral.
 - `index.html`: frase principal del hero (el H1 actual es la descripción neutral “Sublimación & DTF en Caracas”).
 - `nosotros.html`: cómo empezó A.L Capital, nombres/presentación de la pareja fundadora, anécdota opcional y foto real de la pareja.
 - `contacto.html`: horario de atención y, opcionalmente, dirección exacta o zona.
 - `catalogo.html`: nota de fotos reales (la lista de cuáles faltan está en `docs/fotos-faltantes.md`).
 - `<head>` de las seis páginas: `og:url` y URL absoluta de `og:image` / `twitter:image` cuando exista el dominio final.
 
+> Las redes oficiales ya están configuradas: **@alcapitalsubliminacion** en Instagram y TikTok (`js/config.js`). Los enlaces del pie y de Contacto se generan desde ahí; ya no hay `[COMPLETAR]` pendiente para Instagram.
+
 ### 3.2 Dominio, publicación y PDF
 
 - `robots.txt` y `sitemap.xml` usan `https://[COMPLETAR]/...` como dominio provisional; deben actualizarse con el dominio real cuando se confirme.
 - Los `<link rel="icon">` usan rutas absolutas de raíz (`/favicon.ico?v=2`, etc.) según lo solicitado. Para que funcionen, el sitio se publica en el repositorio raíz `leimartoro2700-debug.github.io` (URL `https://leimartoro2700-debug.github.io/`), en un dominio propio o en Netlify. Si se mueve a un GitHub Pages de proyecto (`https://usuario.github.io/repo/`), hay que cambiar esas rutas o el manifest.
 - Las etiquetas `og:url` y las URL absolutas de `og:image` / `twitter:image` siguen pendientes de completarse con el dominio final.
-- El PDF completo del sitio está en `docs/pdf/al-capital-sublimacion-web.pdf` (16 páginas). Si cambia el contenido, conviene regenerarlo.
+- El PDF completo del sitio está en `docs/pdf/al-capital-sublimacion-web.pdf` (17 páginas). Si cambia el contenido, conviene regenerarlo.
 - Los precios siguen siendo referenciales y están por confirmar.
