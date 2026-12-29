@@ -778,21 +778,20 @@ html:not(.js) .site-nav {
   border-radius: var(--radius-md);
   background: linear-gradient(180deg, var(--color-surface-2), var(--color-surface));
   transition:
-    transform var(--dur-base) var(--ease-out),
+    transform 320ms cubic-bezier(0.22, 0.61, 0.36, 1),
     border-color var(--dur-base) ease,
     box-shadow var(--dur-base) ease;
 }
 
-.product-card:hover {
-  transform: translateY(-3px);
+.product-card:focus-within {
   border-color: rgba(25, 222, 232, 0.45);
-  box-shadow: var(--shadow-md);
 }
 
 .product-card__media {
   position: relative;
   aspect-ratio: 4 / 3;
   overflow: hidden;
+  isolation: isolate;
   background: var(--color-surface-2);
 }
 
@@ -815,15 +814,40 @@ html:not(.js) .site-nav {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 520ms var(--ease-out);
-}
-
-.product-card:hover .product-card__media img {
-  transform: scale(1.035);
+  object-position: center;
+  transform: scale(1);
+  transform-origin: center center;
+  transition: transform 620ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 .product-card__media img.is-placeholder {
   object-fit: cover;
+}
+
+/* El zoom con ratón solo se activa en equipos con puntero fino y hover real:
+   así no queda "pegado" en pantallas táctiles ni provoca saltos al tocar. */
+@media (hover: hover) and (pointer: fine) {
+  .product-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(25, 222, 232, 0.45);
+    box-shadow: var(--shadow-md);
+  }
+
+  .product-card:hover .product-card__media img {
+    transform: scale(1.06);
+  }
+
+  .product-card--soldout:hover {
+    transform: none;
+    border-color: var(--color-line-strong);
+    box-shadow: none;
+  }
+
+  .product-card--soldout:hover .product-card__media img {
+    transform: scale(1);
+  }
 }
 
 .product-card__media .badge {
@@ -899,22 +923,25 @@ html:not(.js) .site-nav {
   border-color: rgba(39, 52, 67, 0.8);
 }
 
-.product-card--soldout:hover {
-  transform: none;
-  border-color: var(--color-line-strong);
-  box-shadow: none;
-}
-
 .product-card--soldout .product-card__media img {
   filter: grayscale(0.8) brightness(0.72);
 }
 
-.product-card--soldout:hover .product-card__media img {
-  transform: none;
-}
-
 .product-card--soldout .product-card__title {
   color: var(--color-text-muted);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .product-card:hover,
+  .product-card:active {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .product-card:hover .product-card__media img,
+  .product-card:active .product-card__media img {
+    transform: scale(1);
+  }
 }
 
 @media (min-width: 480px) {

@@ -7,7 +7,7 @@
 (function () {
   "use strict";
 
-  var FEATURED_IDS = [6, 14, 20]; // Taza mágica · Termo de acero tapa rosada 600 ml · Franela oversize
+  var FEATURED_IDS = [6, 14, 36]; // Taza mágica · Termo de acero tapa rosada 600 ml · Libreta
 
   var grid = document.getElementById("productos-destacados");
   var status = document.getElementById("destacados-estado");
